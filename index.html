@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devanshu AI Hub</title>
+<meta name="description" content="Weekly AI workflows, the agents I build, and the tools I use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly maker, plain-spoken, confident
+   IDEA: a metro map — every workflow and project is a station on one line
+   PICTURE: thick coloured lines with 45° bends and round stations in the hero
+   COLOUR and TYPE: white ground, red/blue/amber/green lines, black ink; Figtree 800 + 400
+   LAYOUT: one thick line runs down the left edge and ties every section together */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111,#f2f3f5);--mute:light-dark(#5b5f66,#a3a8b1);--card:light-dark(#f4f5f7,#171b22);--line:light-dark(#e3e5e8,#262b34);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.5vw,46px)}
+a{color:inherit}
+.band{position:relative;padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(40px,6vw,88px) max(calc(5vw + 34px),52px)}
+.band::before{content:"";position:absolute;left:max(5vw,16px);top:0;bottom:0;width:10px;background:var(--c,var(--red));border-radius:0}
+.stop{position:absolute;left:calc(max(5vw,16px) - 9px);top:clamp(44px,6vw,92px);width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--ink)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:50%;border:6px solid var(--red);display:block}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px}
+.nav nav a:hover{background:var(--card)}
+.nav .btn{min-height:42px;background:var(--red);color:#fff}
+@media(max-width:700px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+</style>
+<header class="nav">
+  <a class="logo" href="#top"><i></i>Devanshu&nbsp;AI</a>
+  <nav aria-label="Sections">
+    <a href="#workflows">Free workflows</a>
+    <a href="#builds">What I build</a>
+    <a href="#tools">Tools</a>
+    <a href="#follow">Follow</a>
+  </nav>
+  <a class="btn" href="#subscribe">Subscribe</a>
+</header>
+
+<style>
+.hero{--c:var(--red);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px 6px 6px;border-radius:999px;background:var(--card);font-size:14px;font-weight:600;margin-bottom:18px}
+.pill b{background:var(--green);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+form.sub{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;max-width:520px}
+form.sub input{flex:1 1 220px;min-height:52px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Figtree,sans-serif}
+form.sub .btn{min-height:52px;background:var(--red);color:#fff}
+.small{font-size:14px;color:var(--mute);margin-top:10px}
+.ok{display:none;margin-top:26px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--green) 14%,var(--bg));font-weight:600}
+.map{position:relative;aspect-ratio:1/0.82;width:100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map .run{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s ease-out forwards}
+.map .run.b{animation-delay:.3s}.map .run.c{animation-delay:.6s}.map .run.d{animation-delay:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.map text{font:600 15px Figtree,sans-serif;fill:var(--ink)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.map{max-width:560px}}
+</style>
+<section class="band" id="top" style="--c:var(--red)">
+  <span class="stop"></span>
+  <div class="hero">
+    <div id="subscribe">
+      <span class="pill"><b>New</b> One AI workflow every week</span>
+      <h1>Use my AI workflows. Get hours back every week.</h1>
+      <p class="lede">I build real things with AI: apps, deal trackers, coaching tools and even a book. Every week I send you one workflow with the exact setup, so you can do it too. It's free.</p>
+      <form class="sub" id="subForm" action="https://devanshu20ai.substack.com/subscribe" method="get" target="_blank" novalidate>
+        <label for="email" class="sr" style="position:absolute;left:-9999px">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+      <p class="small" id="subNote">Free and weekly, sent through Substack. No spam, and you can unsubscribe anytime.</p>
+      <div class="ok" id="subOk" role="status">Almost done. Press Subscribe on the Substack page that just opened to confirm. If it didn't open, <a href="https://devanshu20ai.substack.com/subscribe">subscribe on Substack here</a>.</div>
+    </div>
+    <div class="map" aria-label="Metro map of projects">
+      <svg viewBox="0 0 560 460" role="img" aria-hidden="true">
+        <path class="run" d="M20 80 H220 L300 160 H540" fill="none" stroke="var(--red)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="run b" d="M120 20 V200 L200 280 H420 L500 360" fill="none" stroke="var(--blue)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="run c" d="M20 380 H180 L300 260 V60" fill="none" stroke="var(--amber)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="run d" d="M380 440 V300 L440 240 H540" fill="none" stroke="var(--green)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="var(--bg)" stroke="var(--ink)" stroke-width="6">
+          <circle cx="120" cy="80" r="15"/><circle cx="300" cy="160" r="20"/><circle cx="300" cy="280" r="15"/>
+          <circle cx="420" cy="280" r="15"/><circle cx="180" cy="380" r="15"/><circle cx="440" cy="240" r="15"/><circle cx="380" cy="440" r="12"/>
+        </g>
+        <text x="138" y="62">Prompts</text>
+        <text x="324" y="146">Claude skills</text>
+        <text x="190" y="306" text-anchor="end">Agents</text>
+        <text x="420" y="314" text-anchor="middle">Deal tracker</text>
+        <text x="180" y="418" text-anchor="middle">Publishing</text>
+        <text x="462" y="228">Health app</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1240px;margin:0 auto}
+.stat{background:var(--card);border-radius:20px;padding:22px}
+.stat strong{display:block;font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1}
+.stat span{color:var(--mute);font-size:14px}
+.stat em{display:inline-block;width:14px;height:14px;border-radius:50%;margin-bottom:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" style="--c:var(--red);padding-top:0">
+  <div class="stats" id="stats"></div>
+</section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;max-width:1240px;margin:0 auto 28px}
+.list{max-width:1240px;margin:0 auto;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.row h3{font-size:18px;font-weight:600;line-height:1.3}
+.row .meta{color:var(--mute);font-size:14px;white-space:nowrap}
+.row .kw{font-weight:800;font-size:14px;background:var(--card);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.row .btn{min-height:44px;font-size:15px;padding:0 16px}
+.copied{color:var(--green)!important}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:700px){.row{grid-template-columns:44px minmax(0,1fr)}.row .kw,.row .btn{grid-column:2;justify-self:start}}
+</style>
+<section class="band" id="workflows" style="--c:var(--blue)">
+  <span class="stop"></span>
+  <div class="head">
+    <div><h2>Free workflows</h2>
+    <p class="lede">Each video has a setup you can copy. Comment the keyword and I'll DM you the link, or copy the keyword here.</p></div>
+  </div>
+  <div class="list" id="wf"></div>
+  <p class="note">Sample entries. Replace them with your own videos.</p>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1240px;margin:0 auto}
+.card{background:var(--card);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;color:#fff}
+.card h3{font-size:24px}
+.card p{margin:0;color:var(--mute)}
+.card a{margin-top:auto;font-weight:600}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="builds" style="--c:var(--amber)">
+  <span class="stop"></span>
+  <div class="head"><div><h2>What I'm building</h2>
+  <p class="lede">These are real projects I've built with AI. Each one turns into a workflow you can use.</p></div></div>
+  <div class="cards" id="builds-list"></div>
+</section>
+
+<section class="band" id="tools" style="--c:var(--green)">
+  <span class="stop"></span>
+  <div class="head"><div><h2>Tools I use</h2>
+  <p class="lede">These are the tools I use every week. I add more after I've tested them.</p></div></div>
+  <div class="cards" id="tools-list"></div>
+  <p class="note">If you add affiliate links later, say so here.</p>
+</section>
+
+<style>
+.follow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1240px;margin:0 auto}
+.f{display:flex;flex-direction:column;gap:4px;padding:24px;border-radius:24px;border:2px solid var(--line);text-decoration:none;transition:border-color .2s}
+.f:hover{border-color:var(--ink)}
+.f b{font-size:22px}.f span{color:var(--mute)}
+@media(max-width:800px){.follow{grid-template-columns:minmax(0,1fr)}}
+.contact{max-width:1240px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact p{margin:10px 0 0;opacity:.75;max-width:52ch}
+.contact .btn{background:var(--red);color:#fff}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+<section class="band" id="follow" style="--c:var(--red)">
+  <span class="stop"></span>
+  <div class="head"><div><h2>Follow the build</h2></div></div>
+  <div class="follow">
+    <a class="f" href="https://devanshu20ai.substack.com"><b>Substack</b><span>devanshu20ai.substack.com</span><span>The weekly workflow, in full</span></a>
+    <a class="f" href="https://github.com/devanshu20"><b>GitHub</b><span>@devanshu20</span><span>Code for everything I ship</span></a>
+    <a class="f" href="https://www.instagram.com/devanshu20ai"><b>Instagram</b><span>@devanshu20ai</span><span>Short videos, a few times a week</span></a>
+    <a class="f" href="https://www.youtube.com/@devanshu20ai"><b>YouTube</b><span>@devanshu20ai</span><span>Full walkthroughs</span></a>
+  </div>
+</section>
+
+<section class="band" style="--c:var(--red);padding-top:0">
+  <div class="contact">
+    <div><h2>Let's talk</h2>
+    <p>Brand deals, collabs, or a question about something I built. A DM is the fastest way to reach me.</p></div>
+    <a class="btn" href="https://www.instagram.com/devanshu20ai">DM @devanshu20ai on Instagram</a>
+  </div>
+</section>
+
+<footer><span>© <span id="yr"></span> Devanshu AI</span><span>Hosted free on Cloudflare Pages</span></footer>
+
+<script>
+{
+  const C={r:'var(--red)',b:'var(--blue)',a:'var(--amber)',g:'var(--green)'};
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  const stats=[
+    ['3','projects live',C.r],['52','workflows a year',C.b],['Free','every week',C.a],['0','spam emails',C.g]
+  ];
+  document.getElementById('stats').innerHTML=stats.map(s=>`<div class="stat"><em style="background:${s[2]}"></em><strong>${esc(s[0])}</strong><span>${esc(s[1])}</span></div>`).join('');
+
+  const wf=[
+    ['Turn any idea into a live website on Cloudflare Pages in 10 minutes','DEC 5','SITE',C.r],
+    ['Build a Black Friday deal agent that updates itself every day','DEC 3','DEALS',C.b],
+    ['Make a Claude skill that coaches workouts and Indian meals','NOV 28','COACH',C.a],
+    ['Publish a coloring book on Amazon KDP with AI-made pages','NOV 25','BOOK',C.g],
+    ['Have Claude rebuild any website so you can learn how it works','NOV 20','REBUILD',C.r]
+  ];
+  document.getElementById('wf').innerHTML=wf.map((w,i)=>`<div class="row"><span class="n" style="background:${w[3]}">${i+1}</span><div><h3>${esc(w[0])}</h3><span class="meta">${esc(w[1])}</span></div><span class="kw">Comment "${esc(w[2])}"</span><button class="btn" type="button" data-k="${esc(w[2])}">Copy keyword</button></div>`).join('');
+
+  const builds=[
+    ['Health app','Desi Fit Coach','A health coach that reads lab reports, plans workouts and logs Indian meals from a photo.',C.g],
+    ['Agent','Black Friday Deal Agent','A site that tracks the best electronics deals every day through Cyber Monday.',C.b],
+    ['Publishing','Christmas coloring book','A coloring book made with AI and published on Amazon KDP.',C.r]
+  ];
+  document.getElementById('builds-list').innerHTML=builds.map(b=>`<article class="card"><span class="tag" style="background:${b[3]}">${esc(b[0])}</span><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p><a href="#subscribe">Get the workflow →</a></article>`).join('');
+
+  const tools=[
+    ['Writing and building','Claude','I use it to write code, build agents and make skills that do the work for me.','https://claude.ai',C.a],
+    ['Free hosting','Cloudflare Pages','Free hosting with unlimited bandwidth. This site runs on it.','https://pages.cloudflare.com',C.b],
+    ['Code','GitHub','Every project lives here, and each push deploys the site automatically.','https://github.com',C.g]
+  ];
+  document.getElementById('tools-list').innerHTML=tools.map(t=>`<article class="card"><span class="tag" style="background:${t[4]}">${esc(t[0])}</span><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p><a href="${esc(t[3])}">Try ${esc(t[1])} →</a></article>`).join('');
+
+  document.getElementById('wf').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-k]');if(!b)return;
+    try{await navigator.clipboard.writeText(b.dataset.k);b.textContent='Copied';b.classList.add('copied')}
+    catch(_){b.textContent=b.dataset.k}
+    setTimeout(()=>{b.textContent='Copy keyword';b.classList.remove('copied')},1800);
+  });
+
+  /* Signups go to Substack: the form opens devanshu20ai.substack.com/subscribe
+     in a new tab with the email filled in, and the visitor confirms there. */
+  const f=document.getElementById('subForm'),em=document.getElementById('email'),note=document.getElementById('subNote');
+  f.addEventListener('submit',e=>{
+    em.value=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){e.preventDefault();note.textContent='Enter a valid email address.';note.style.color='var(--red)';em.focus();return}
+    setTimeout(()=>{f.style.display='none';note.style.display='none';document.getElementById('subOk').style.display='block'},50);
+  });
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
